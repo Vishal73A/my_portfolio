@@ -3,10 +3,35 @@
 {% block title %}Projects - My Portfolio{% endblock %}
 
 {% block content %}
-  <h2 class="mb-4">My Projects</h2>
-  <ul class="list-group">
-    <li class="list-group-item">Mechanic Finder Web App (Flask + MySQL + Leaflet.js)</li>
-    <li class="list-group-item">News Website (Django + Pagination + Search)</li>
-    <li class="list-group-item">Automated Backup System (Python + MySQL)</li>
-  </ul>
+<h2 class="mb-5 text-center fw-bold">My Projects</h2>
+{% if projects %}
+<div class="row g-4">
+  {% for project in projects %}
+  <div class="col-md-4 fade-in-up" style="animation-delay: {{ loop.index0 * 0.1 }}s">
+    <div class="card h-100">
+      {% if project.image %}
+      <div class="ratio ratio-16x9">
+        <img src="{{ project.image.url }}" class="card-img-top object-fit-cover" alt="{{ project.title }}">
+      </div>
+      {% else %}
+      <div class="ratio ratio-16x9 bg-light d-flex align-items-center justify-content-center text-muted">
+        <span>No Image</span>
+      </div>
+      {% endif %}
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ project.title }}</h5>
+        <p class="card-text flex-grow-1">{{ project.description|truncate(100) }}</p>
+        {% if project.url %}
+        <a href="{{ project.url }}" class="btn btn-primary mt-3 w-100" target="_blank">View Project</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+  <p class="lead text-muted">No projects to display yet. Check back soon!</p>
+</div>
+{% endif %}
 {% endblock %}

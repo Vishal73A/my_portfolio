@@ -3,6 +3,36 @@
 {% block title %}About - My Portfolio{% endblock %}
 
 {% block content %}
-  <h2>About Me</h2>
-  <p>Hello! I’m <strong>Vishal Pal</strong>, a passionate developer who loves creating dynamic and user-friendly web applications using Django and Python.</p>
+<div class="row align-items-center fade-in-up">
+  <div class="col-md-6 mb-4 mb-md-0">
+    <h1 class="display-4 fw-bold mb-3">About Me</h1>
+    <p class="lead text-secondary">Passionate about clean code and user-centric design.</p>
+    <p>I am a software engineer with a focus on backend development using Django and Python. I love solving complex
+      problems and turning ideas into reality through code.</p>
+
+    <h4 class="mt-4 mb-3">Skills</h4>
+    <div class="d-flex flex-wrap gap-2">
+      <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">Python</span>
+      <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">Django</span>
+      <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">Jinja2</span>
+      <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">Bootstrap 5</span>
+      <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill">Git</span>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-4 border-0 bg-light">
+      <!-- Placeholder for profile image if available, else decorative -->
+      <div class="text-center py-5 text-muted">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor"
+          class="bi bi-person-circle mb-3" viewBox="0 0 16 16">
+          <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+          <path fill-rule="evenodd"
+            d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+        </svg>
+        <h5>Vishal</h5>
+        <p class="mb-0">Full Stack Developer</p>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}

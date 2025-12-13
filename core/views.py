@@ -2,7 +2,7 @@ from django.shortcuts import render
 from .forms import ContactForm 
 from django.middleware.csrf import get_token
 from django.http import HttpResponseRedirect
-from .models import ContactMessage
+from .models import ContactMessage, Project
 
 
 # Create your views here.
@@ -10,7 +10,8 @@ def home(request):
     return render(request, 'home.html')
 
 def projects(request):
-    return render(request, 'projects.html')
+    projects = Project.objects.all().order_by('-created_at')
+    return render(request, 'projects.html', {'projects': projects})
     
 def about(request):
     return render(request, 'about.html')

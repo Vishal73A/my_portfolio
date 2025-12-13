@@ -3,8 +3,13 @@
 {%block title %}Home - My Portfoliio{% endblock %}
 
 {% block content %}
-    <div class="text-center">
-        <h1 class="mt-5">Welcome to My Portfolio</h1>
-        <p class="lead">Explore my projects and skills.</p>
+<section class="hero-section text-center fade-in-up">
+    <h1 class="hero-title">Hello, I'm Vishal.</h1>
+    <p class="hero-subtitle">I'm a passionate developer building modern web applications with Python and Django. Welcome
+        to my digital space.</p>
+    <div class="d-flex justify-content-center gap-3">
+        <a href="{{ url('projects') }}" class="btn btn-primary btn-lg">View Projects</a>
+        <a href="{{ url('contact') }}" class="btn btn-outline-secondary btn-lg">Get in Touch</a>
     </div>
+</section>
 {% endblock %}
