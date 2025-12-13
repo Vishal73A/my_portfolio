@@ -56,6 +56,14 @@
     <!-- Footer -->
     <footer class="text-center">
         <div class="container">
+            <div class="mb-3">
+                <a href="https://github.com/vishal" class="text-decoration-none text-muted me-3"><i
+                        class="devicon-github-original"></i></a>
+                <a href="https://linkedin.com/in/vishal" class="text-decoration-none text-muted me-3"><i
+                        class="devicon-linkedin-plain"></i></a>
+                <a href="https://twitter.com/vishal" class="text-decoration-none text-muted"><i
+                        class="devicon-twitter-original"></i></a>
+            </div>
             <p class="mb-0">&copy; 2024 Vishal. All rights reserved.</p>
             <small class="text-muted">Built with Django & Jinja2</small>
         </div>
@@ -93,6 +101,17 @@
                 document.documentElement.setAttribute('data-theme', 'dark');
                 localStorage.setItem('theme', 'dark');
                 toggleBtn.innerHTML = '☀️';
+            }
+        });
+
+        // Close navbar when clicking outside
+        const navbarToggler = document.querySelector('.navbar-toggler');
+        const navbarCollapse = document.getElementById('navbarNav');
+
+        document.addEventListener('click', function (event) {
+            const isClickInside = navbarCollapse.contains(event.target) || navbarToggler.contains(event.target);
+            if (!isClickInside && navbarCollapse.classList.contains('show')) {
+                navbarToggler.click();
             }
         });
     </script>
