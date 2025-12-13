@@ -7,7 +7,7 @@
 {% if projects %}
 <div class="row g-4">
   {% for project in projects %}
-  <div class="col-md-4 fade-in-up" style="animation-delay: {{ loop.index0 * 0.1 }}s">
+  <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
     <div class="card h-100">
       {% if project.image %}
       <div class="ratio ratio-16x9">

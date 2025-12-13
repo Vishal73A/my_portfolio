@@ -3,13 +3,52 @@
 {%block title %}Home - My Portfoliio{% endblock %}
 
 {% block content %}
-<section class="hero-section text-center fade-in-up">
-    <h1 class="hero-title">Hello, I'm Vishal.</h1>
-    <p class="hero-subtitle">I'm a passionate developer building modern web applications with Python and Django. Welcome
-        to my digital space.</p>
-    <div class="d-flex justify-content-center gap-3">
-        <a href="{{ url('projects') }}" class="btn btn-primary btn-lg">View Projects</a>
-        <a href="{{ url('contact') }}" class="btn btn-outline-secondary btn-lg">Get in Touch</a>
+<div class="blob-cont">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+</div>
+
+<section class="hero-section text-center fade-in-up position-relative"
+    style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center;">
+    <h1 class="hero-title display-3">Hello, I'm <span id="typed-text"></span></h1>
+    <p class="hero-subtitle lead mb-5">Building robust backends and scalable cloud solutions.</p>
+
+    <div class="d-flex justify-content-center gap-3 mb-5">
+        <a href="{{ url('projects') }}" class="btn btn-primary btn-lg px-4 py-2 shadow-sm">View Projects</a>
+        <a href="{{ url('contact') }}" class="btn btn-outline-secondary btn-lg px-4 py-2 bg-white">Get in Touch</a>
+    </div>
+
+    <!-- Social Links -->
+    <div class="d-flex justify-content-center gap-3 mb-5">
+        <a href="https://github.com/vishal" target="_blank" class="social-icon" title="GitHub">
+            <i class="devicon-github-original"></i>
+        </a>
+        <a href="https://linkedin.com/in/vishal" target="_blank" class="social-icon" title="LinkedIn">
+            <i class="devicon-linkedin-plain"></i>
+        </a>
+        <a href="mailto:vishupal012345@gmail.com" class="social-icon" title="Email">
+            <i class="bi bi-envelope-fill"></i>
+        </a>
+        <a href="https://twitter.com/vishal" target="_blank" class="social-icon" title="Twitter">
+            <i class="devicon-twitter-original"></i>
+        </a>
+    </div>
+
+    <!-- Scroll Down -->
+    <div class="scroll-down">
+        <i class="bi bi-arrow-down-circle display-6"></i>
     </div>
 </section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var typed = new Typed('#typed-text', {
+            strings: ['Vishal Pal.', 'a Python Backend Developer.', 'a Django Expert.', 'a Cloud Enthusiast.'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            loop: true
+        });
+    });
+</script>
 {% endblock %}
